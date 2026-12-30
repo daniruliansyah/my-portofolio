@@ -19,40 +19,42 @@ export default async function CertificatesPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-th-border">
         <div>
-          <h1 className="text-2xl font-bold">Sertifikat</h1>
-          <p className="text-gray-400 text-sm mt-0.5">{certificates.length} sertifikat terdaftar</p>
+          <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-th-ink">
+            Sertifikat
+          </h1>
+          <p className="text-th-muted text-sm mt-0.5">{certificates.length} sertifikat terdaftar</p>
         </div>
         <Link
           href="/admin/certificates/new"
-          className="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-lg text-sm font-semibold transition"
+          className="px-5 py-2.5 rounded-full bg-th-btn text-th-btn-ink hover:opacity-85 text-sm font-medium transition-opacity shrink-0"
         >
           + Tambah Sertifikat
         </Link>
       </div>
 
-      <div className="bg-gray-900 rounded-xl overflow-hidden">
+      <div className="bg-th-card border border-th-border overflow-x-auto">
         {certificates.length === 0 ? (
-          <p className="text-gray-400 text-sm p-6">Belum ada data sertifikat.</p>
+          <p className="text-th-muted text-sm p-6">Belum ada data sertifikat.</p>
         ) : (
           <table className="w-full text-sm">
-            <thead className="border-b border-gray-800">
+            <thead className="border-b border-th-border bg-th-soft">
               <tr>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium w-16">Urutan</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Nama Sertifikat</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Lembaga</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Tanggal Terbit</th>
-                <th className="text-left px-4 py-3 text-gray-400 font-medium">Kedaluwarsa</th>
+                <th className="text-left px-4 py-3 text-th-muted text-xs font-bold uppercase tracking-wider w-16">Urutan</th>
+                <th className="text-left px-4 py-3 text-th-muted text-xs font-bold uppercase tracking-wider">Nama Sertifikat</th>
+                <th className="text-left px-4 py-3 text-th-muted text-xs font-bold uppercase tracking-wider">Lembaga</th>
+                <th className="text-left px-4 py-3 text-th-muted text-xs font-bold uppercase tracking-wider">Tanggal Terbit</th>
+                <th className="text-left px-4 py-3 text-th-muted text-xs font-bold uppercase tracking-wider">Kedaluwarsa</th>
                 <th className="px-4 py-3" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-800">
+            <tbody className="divide-y divide-th-border">
               {certificates.map((cert, index) => (
-                <tr key={cert.id} className="hover:bg-gray-800/50 transition">
+                <tr key={cert.id} className="hover:bg-th-soft/60 transition-colors">
                   <td className="px-4 py-4">
                     <div className="flex items-center gap-2">
-                      <span className="text-gray-600 text-xs w-4 text-center">{index + 1}</span>
+                      <span className="text-th-muted text-xs w-4 text-center tabular-nums">{index + 1}</span>
                       <ReorderButtons
                         itemId={cert.id}
                         isFirst={index === 0}
@@ -62,23 +64,23 @@ export default async function CertificatesPage() {
                     </div>
                   </td>
                   <td className="px-4 py-4">
-                    <p className="text-white font-medium">{cert.name}</p>
+                    <p className="text-th-ink font-medium">{cert.name}</p>
                     {cert.credential_id && (
-                      <p className="text-gray-500 text-xs mt-0.5">ID: {cert.credential_id}</p>
+                      <p className="text-th-muted text-xs mt-0.5">ID: {cert.credential_id}</p>
                     )}
                   </td>
-                  <td className="px-4 py-4 text-gray-300">{cert.issuing_org}</td>
-                  <td className="px-4 py-4 text-gray-400">{formatDate(cert.issued_date)}</td>
-                  <td className="px-4 py-4 text-gray-400">
+                  <td className="px-4 py-4 text-th-muted">{cert.issuing_org}</td>
+                  <td className="px-4 py-4 text-th-muted text-xs">{formatDate(cert.issued_date)}</td>
+                  <td className="px-4 py-4 text-th-muted text-xs">
                     {cert.expiration_date ? formatDate(cert.expiration_date) : (
-                      <span className="text-green-500 text-xs">Tidak kedaluwarsa</span>
+                      <span className="text-[#007d48] font-medium">Tidak kedaluwarsa</span>
                     )}
                   </td>
                   <td className="px-4 py-4">
                     <div className="flex items-center gap-4 justify-end">
                       <Link
                         href={`/admin/certificates/${cert.id}/edit`}
-                        className="text-sm text-blue-400 hover:text-blue-300 transition"
+                        className="text-xs font-semibold uppercase tracking-wider text-th-ink hover:text-th-accent underline underline-offset-4 transition-colors"
                       >
                         Edit
                       </Link>

@@ -22,11 +22,13 @@ export default async function EditExperiencePage({
 
   return (
     <div className="max-w-2xl">
-      <div className="flex items-center gap-3 mb-6">
-        <Link href="/admin/experiences" className="text-gray-400 hover:text-white text-sm transition">
+      <div className="flex items-center gap-3 mb-6 pb-4 border-b border-th-border">
+        <Link href="/admin/experiences" className="text-th-muted hover:text-th-ink text-sm font-medium transition-colors">
           ← Kembali
         </Link>
-        <h1 className="text-2xl font-bold">Edit Pengalaman Kerja</h1>
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-th-ink">
+          Edit Pengalaman Kerja
+        </h1>
       </div>
 
       <EditExperienceForm experience={experience} />

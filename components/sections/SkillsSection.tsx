@@ -37,7 +37,7 @@ export default function SkillsSection({ skills }: Props) {
               {categorySkills.map((skill) => (
                 <span
                   key={skill.id}
-                  className="barca-badge px-4 py-1.5 rounded-full text-sm font-medium bg-th-badge-bg text-th-badge border border-th-border hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-200 cursor-default select-none"
+                  className="barca-badge px-4 py-1.5 rounded-full text-sm font-medium bg-th-soft text-th-ink border border-th-border hover:border-th-ink transition-colors duration-200 cursor-default select-none"
                 >
                   {skill.name}
                 </span>

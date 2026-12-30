@@ -5,6 +5,7 @@ import ExperienceSection from "@/components/sections/ExperienceSection";
 import SkillsSection from "@/components/sections/SkillsSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import CertificatesSection from "@/components/sections/CertificatesSection";
+import Footer from "@/components/Footer";
 
 export const dynamic = "force-dynamic";
 
@@ -46,23 +47,7 @@ export default async function Home() {
         <CertificatesSection certificates={certificates} />
       </main>
 
-      <footer className="border-t border-th-border mt-4 py-8">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-sm text-th-muted">
-            © {new Date().getFullYear()} Dani Ruliansyah. All rights reserved.
-          </p>
-          <p className="text-xs text-th-muted">
-            Built with{" "}
-            <span className="font-semibold" style={{ color: "var(--accent)" }}>
-              Next.js
-            </span>{" "}
-            &{" "}
-            <span className="font-semibold" style={{ color: "var(--accent)" }}>
-              Tailwind CSS
-            </span>
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

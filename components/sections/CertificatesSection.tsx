@@ -50,7 +50,7 @@ export default function CertificatesSection({ certificates }: Props) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ delay: i * 0.07, duration: 0.45 }}
-            className="barca-card group bg-th-card rounded-2xl border border-th-border overflow-hidden hover:border-[var(--accent)] hover:-translate-y-1 transition-all duration-300 flex flex-col"
+            className="barca-card group bg-th-card border border-th-border overflow-hidden hover:border-th-ink transition-colors duration-200 flex flex-col"
           >
             {/* Certificate image — clickable */}
             <button
@@ -81,15 +81,14 @@ export default function CertificatesSection({ certificates }: Props) {
               <div className="flex items-start gap-2 mb-1">
                 <Award
                   size={14}
-                  className="shrink-0 mt-0.5"
-                  style={{ color: "var(--accent3)" }}
+                  className="shrink-0 mt-0.5 text-th-accent"
                 />
-                <h3 className="font-bold text-sm text-th-ink leading-snug line-clamp-2">
+                <h3 className="font-medium text-sm text-th-ink leading-snug line-clamp-2">
                   {cert.name}
                 </h3>
               </div>
 
-              <p className="text-xs font-semibold mb-3 mt-1" style={{ color: "var(--accent)" }}>
+              <p className="text-xs font-medium text-th-muted mb-3 mt-1">
                 {cert.issuing_org}
               </p>
 

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import Link from "next/link";
 
 async function getStats() {
   const [experiences, projects, skills, certificates] = await Promise.all([
@@ -22,21 +23,27 @@ export default async function AdminDashboardPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-1">Dashboard</h1>
-      <p className="text-gray-400 text-sm mb-8">Ringkasan data portofolio Anda</p>
+      <div className="mb-8 pb-4 border-b border-th-border">
+        <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-th-ink">
+          Dashboard
+        </h1>
+        <p className="text-th-muted text-sm mt-1">Ringkasan data portofolio Anda</p>
+      </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {statCards.map((card) => (
-          <a
+          <Link
             key={card.key}
             href={card.href}
-            className="bg-gray-900 rounded-xl p-5 hover:bg-gray-800 transition group"
+            className="barca-card bg-th-card border border-th-border p-5 hover:border-th-ink transition-colors group"
           >
-            <p className="text-3xl font-bold text-white group-hover:text-blue-400 transition">
+            <p className="font-display text-4xl font-extrabold text-th-ink group-hover:text-th-accent transition-colors leading-none">
               {stats[card.key]}
             </p>
-            <p className="text-sm text-gray-400 mt-1">{card.label}</p>
-          </a>
+            <p className="text-xs font-bold uppercase tracking-wider text-th-muted mt-3">
+              {card.label}
+            </p>
+          </Link>
         ))}
       </div>
     </div>

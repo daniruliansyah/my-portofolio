@@ -16,9 +16,11 @@ export default async function SettingsPage() {
 
   return (
     <div className="max-w-2xl">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold">Pengaturan</h1>
-        <p className="text-gray-400 text-sm mt-0.5">
+      <div className="mb-6 pb-4 border-b border-th-border">
+        <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-th-ink">
+          Pengaturan
+        </h1>
+        <p className="text-th-muted text-sm mt-0.5">
           {user.name} · {user.email}
         </p>
       </div>

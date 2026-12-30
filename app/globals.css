@@ -2,62 +2,83 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── LIGHT (default) ──────────────────────────────────────── */
+/* ─── LIGHT (Nike Monochrome + Subtle Barça Semantic) ──────── */
 :root,
 .light {
-  --bg-primary:   #ffffff;
-  --bg-secondary: #f5f5f5;
-  --text-primary: #111111;
-  --text-muted:   #707072;
-  --border:       #e5e5e5;
-  --card-bg:      #ffffff;
-  --nav-bg:       rgba(255, 255, 255, 0.85);
-  --accent:       #004D98;
-  --accent-hover: #003d7a;
-  --accent2:      #A50044;
-  --accent3:      #EDBB00;
-  --badge-bg:     #eff6ff;
-  --badge-text:   #1d4ed8;
-  --ring:         rgba(0, 77, 152, 0.25);
+  --bg-primary:       #ffffff;
+  --bg-secondary:     #f5f5f5;
+  --text-primary:     #111111;
+  --text-muted:       #707072;
+  --border:           #e5e5e5;
+  --card-bg:          #ffffff;
+  --nav-bg:           #ffffff;
+  --btn-primary-bg:   #111111;
+  --btn-primary-text: #ffffff;
+  --accent:           #111111;
+  --accent-hover:     #39393b;
+  --accent2:          #A50044;
+  --accent3:          #004D98;
+  --badge-bg:         #f5f5f5;
+  --badge-text:       #111111;
+  --ring:             rgba(17, 17, 17, 0.2);
+  --footer-bg:        #111111;
+  --footer-ink:       #ffffff;
+  --footer-muted:     #9e9ea0;
+  --footer-border:    #2c2c2e;
+  --footer-accent:    #cacacb;
 }
 
-/* ─── DARK ─────────────────────────────────────────────────── */
+/* ─── DARK (Nike Dark Monochrome) ─────────────────────────── */
 .dark {
-  --bg-primary:   #0f172a;
-  --bg-secondary: #1e293b;
-  --text-primary: #f1f5f9;
-  --text-muted:   #94a3b8;
-  --border:       #334155;
-  --card-bg:      #1e293b;
-  --nav-bg:       rgba(15, 23, 42, 0.85);
-  --accent:       #60a5fa;
-  --accent-hover: #3b82f6;
-  --accent2:      #f472b6;
-  --accent3:      #fbbf24;
-  --badge-bg:     #1e3a5f;
-  --badge-text:   #93c5fd;
-  --ring:         rgba(96, 165, 250, 0.25);
+  --bg-primary:       #111111;
+  --bg-secondary:     #1c1c1e;
+  --text-primary:     #ffffff;
+  --text-muted:       #9e9ea0;
+  --border:           #2c2c2e;
+  --card-bg:          #111111;
+  --nav-bg:           #111111;
+  --btn-primary-bg:   #ffffff;
+  --btn-primary-text: #111111;
+  --accent:           #ffffff;
+  --accent-hover:     #cacacb;
+  --accent2:          #A50044;
+  --accent3:          #004D98;
+  --badge-bg:         #1c1c1e;
+  --badge-text:       #ffffff;
+  --ring:             rgba(255, 255, 255, 0.25);
+  --footer-bg:        #ffffff;
+  --footer-ink:       #111111;
+  --footer-muted:     #707072;
+  --footer-border:    #e5e5e5;
+  --footer-accent:    #4b4b4d;
 }
 
-/* ─── VISCABARCA ────────────────────────────────────────────── */
+/* ─── VISCABARCA (FC Barcelona × Nike Kit Edition) ─────────── */
 .viscabarca {
-  --bg-primary:   #0a0e1a;
-  --bg-secondary: #0d1528;
-  --text-primary: #f0f4ff;
-  --text-muted:   #8899bb;
-  --border:       #1a2744;
-  --card-bg:      #0d1528;
-  --nav-bg:       rgba(10, 14, 26, 0.92);
-  --accent:       #004D98;
-  --accent-hover: #0062c4;
-  --accent2:      #A50044;
-  --accent3:      #EDBB00;
-  --badge-bg:     #0a1a30;
-  --badge-text:   #60a5fa;
-  --ring:         rgba(0, 77, 152, 0.3);
+  --bg-primary:       #060d1f;
+  --bg-secondary:     #0b1633;
+  --text-primary:     #ffffff;
+  --text-muted:       #93a3c7;
+  --border:           #16264d;
+  --card-bg:          #0b1633;
+  --nav-bg:           #060d1f;
+  --btn-primary-bg:   #A50044;
+  --btn-primary-text: #ffffff;
+  --accent:           #EDBB00;
+  --accent-hover:     #ffd024;
+  --accent2:          #A50044;
+  --accent3:          #004D98;
+  --badge-bg:         #0e1d42;
+  --badge-text:       #f0f4ff;
+  --ring:             rgba(237, 187, 0, 0.3);
+  --footer-bg:        #002247;
+  --footer-ink:       #ffffff;
+  --footer-muted:     #9eb3d6;
+  --footer-border:    #0e3a6e;
+  --footer-accent:    #EDBB00;
 }
 
-/* ─── BASE ──────────────────────────────────────────────────── */
+/* ─── BASE ─────────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
 }
@@ -65,10 +86,10 @@ html {
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  transition: background-color 0.25s ease, color 0.15s ease;
+  transition: background-color 0.2s ease, color 0.15s ease;
 }
 
-/* ─── SCROLLBAR ─────────────────────────────────────────────── */
+/* ─── SCROLLBAR ────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: var(--bg-primary); }
 ::-webkit-scrollbar-thumb {
@@ -77,36 +98,35 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
-/* ─── SELECTION ─────────────────────────────────────────────── */
+/* ─── SELECTION ────────────────────────────────────────────── */
 ::selection {
-  background-color: var(--accent);
-  color: #ffffff;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
 }
 
-/* ─── VISCABARCA: Section accent bar gradient ───────────────── */
+/* ─── VISCABARCA: Crisp Blaugrana Kit Stripes (No Blur/Glow) ─ */
+.viscabarca .barca-kit-stripe {
+  display: flex;
+}
+
 .viscabarca .section-accent-bar {
-  background: linear-gradient(to bottom, #004D98, #A50044);
+  background: linear-gradient(to bottom, #004D98 50%, #A50044 50%);
 }
 
-/* ─── VISCABARCA: Section rule gradient ─────────────────────── */
 .viscabarca .section-rule {
-  background: linear-gradient(to right, #004D98 0%, #A50044 50%, transparent 100%);
+  background-color: #16264d;
 }
 
-/* ─── VISCABARCA: Skill badge yellow hover ──────────────────── */
+.viscabarca .timeline-line {
+  background: linear-gradient(to bottom, #004D98 50%, #A50044 50%);
+  width: 2px;
+}
+
 .viscabarca .barca-badge:hover {
   border-color: #EDBB00 !important;
   color: #EDBB00 !important;
 }
 
-/* ─── VISCABARCA: Timeline line gradient ────────────────────── */
-.viscabarca .timeline-line {
-  background: linear-gradient(to bottom, #004D98, #A50044);
-  border: none;
-  width: 2px;
-}
-
-/* ─── VISCABARCA: Card left accent on hover ─────────────────── */
 .viscabarca .barca-card:hover {
-  border-left-color: #004D98 !important;
+  border-color: #004D98 !important;
 }

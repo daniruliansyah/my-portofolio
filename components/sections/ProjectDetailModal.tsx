@@ -65,7 +65,7 @@ export default function ProjectDetailModal({ project, onClose }: Props) {
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.95, opacity: 0, y: 10 }}
         transition={{ duration: 0.25 }}
-        className="relative z-10 w-full max-w-2xl max-h-[88vh] bg-th-card rounded-2xl border border-th-border flex flex-col overflow-hidden"
+        className="relative z-10 w-full max-w-2xl max-h-[88vh] bg-th-card border border-th-border flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -97,7 +97,7 @@ export default function ProjectDetailModal({ project, onClose }: Props) {
           {/* Media gallery */}
           {project.medias.length > 0 && currentMedia && (
             <div className="space-y-2">
-              <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-th-soft">
+              <div className="relative w-full aspect-video overflow-hidden bg-th-soft">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={mediaIndex}
@@ -191,7 +191,7 @@ export default function ProjectDetailModal({ project, onClose }: Props) {
                   href={project.github_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg bg-th-soft hover:bg-th-border text-th-ink transition-colors"
+                  className="inline-flex items-center gap-2 text-sm font-medium px-6 py-2.5 rounded-full bg-th-soft border border-th-border hover:border-th-ink text-th-ink transition-colors"
                 >
                   <Github size={14} /> GitHub
                 </a>
@@ -201,8 +201,7 @@ export default function ProjectDetailModal({ project, onClose }: Props) {
                   href={project.project_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg text-white transition-colors"
-                  style={{ backgroundColor: "var(--accent)" }}
+                  className="inline-flex items-center gap-2 text-sm font-medium px-6 py-2.5 rounded-full bg-th-btn text-th-btn-ink hover:opacity-85 transition-opacity"
                 >
                   <ExternalLink size={14} /> Live Demo
                 </a>

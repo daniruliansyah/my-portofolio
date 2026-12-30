@@ -7,9 +7,16 @@ export async function uploadFile(file: File, folder: string): Promise<string> {
   const uniqueName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
   const path = `${folder}/${uniqueName}`;
 
+  const arrayBuffer = await file.arrayBuffer();
+  const buffer = Buffer.from(arrayBuffer);
+
   const { error } = await supabaseAdmin.storage
     .from(BUCKET)
-    .upload(path, file, { cacheControl: "3600", upsert: false });
+    .upload(path, buffer, {
+      contentType: file.type || "application/octet-stream",
+      cacheControl: "3600",
+      upsert: false,
+    });
 
   if (error) throw new Error(`Upload gagal: ${error.message}`);
 

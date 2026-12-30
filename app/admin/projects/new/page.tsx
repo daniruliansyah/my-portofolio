@@ -20,16 +20,18 @@ export default async function NewProjectPage() {
 
   return (
     <div className="max-w-2xl">
-      <div className="flex items-center gap-3 mb-6">
-        <Link href="/admin/projects" className="text-gray-400 hover:text-white text-sm transition">
+      <div className="flex items-center gap-3 mb-6 pb-4 border-b border-th-border">
+        <Link href="/admin/projects" className="text-th-muted hover:text-th-ink text-sm font-medium transition-colors">
           ← Kembali
         </Link>
-        <h1 className="text-2xl font-bold">Tambah Proyek</h1>
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-th-ink">
+          Tambah Proyek
+        </h1>
       </div>
 
       <NewProjectForm skillsByCategory={skillsByCategory} />
 
-      <p className="text-gray-500 text-xs mt-4">
+      <p className="text-th-muted text-xs mt-4">
         Setelah disimpan, Anda dapat menambahkan screenshot proyek melalui halaman edit.
       </p>
     </div>

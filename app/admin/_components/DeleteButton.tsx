@@ -14,7 +14,7 @@ export function DeleteButton({ action }: { action: () => Promise<void> }) {
         });
       }}
       disabled={isPending}
-      className="text-sm text-red-400 hover:text-red-300 disabled:opacity-50 transition"
+      className="text-xs font-semibold uppercase tracking-wider text-[#d30005] hover:opacity-75 disabled:opacity-50 transition-opacity"
     >
       {isPending ? "Menghapus..." : "Hapus"}
     </button>

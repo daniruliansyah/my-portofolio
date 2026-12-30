@@ -17,7 +17,7 @@ export function ReorderButtons({ projectId, isFirst, isLast, moveAction }: Props
       <button
         onClick={() => !isFirst && startTransition(() => moveAction(projectId, "up"))}
         disabled={isFirst || isPending}
-        className="px-2 py-0.5 rounded text-xs bg-gray-700 hover:bg-gray-600 text-gray-300 disabled:opacity-25 disabled:cursor-not-allowed transition leading-none"
+        className="px-2 py-0.5 text-[10px] bg-th-soft border border-th-border hover:border-th-ink text-th-ink disabled:opacity-25 disabled:cursor-not-allowed transition-colors leading-none"
         title="Pindah ke atas"
       >
         ▲
@@ -25,7 +25,7 @@ export function ReorderButtons({ projectId, isFirst, isLast, moveAction }: Props
       <button
         onClick={() => !isLast && startTransition(() => moveAction(projectId, "down"))}
         disabled={isLast || isPending}
-        className="px-2 py-0.5 rounded text-xs bg-gray-700 hover:bg-gray-600 text-gray-300 disabled:opacity-25 disabled:cursor-not-allowed transition leading-none"
+        className="px-2 py-0.5 text-[10px] bg-th-soft border border-th-border hover:border-th-ink text-th-ink disabled:opacity-25 disabled:cursor-not-allowed transition-colors leading-none"
         title="Pindah ke bawah"
       >
         ▼

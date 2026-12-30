@@ -8,6 +8,10 @@ import type { WorkExperience } from "@prisma/client";
 
 const initialState = { error: "" };
 
+const inputClass =
+  "w-full px-4 py-2.5 bg-th-soft border border-th-border text-th-ink placeholder:text-th-muted focus:outline-none focus:border-th-ink transition-colors text-sm";
+const labelClass = "block text-xs font-bold uppercase tracking-wider text-th-muted mb-1.5";
+
 function toDateInputValue(date: Date | null): string {
   if (!date) return "";
   const d = new Date(date);
@@ -22,85 +26,85 @@ export function EditExperienceForm({ experience }: { experience: WorkExperience 
   const [state, formAction] = useActionState(updateWithId, initialState);
 
   return (
-    <form action={formAction} className="bg-gray-900 rounded-xl p-6 space-y-4">
+    <form action={formAction} className="bg-th-card border border-th-border p-6 space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm text-gray-300 mb-1.5">
-            Nama Perusahaan <span className="text-red-400">*</span>
+          <label className={labelClass}>
+            Nama Perusahaan <span className="text-[#d30005]">*</span>
           </label>
           <input
             name="company_name"
             required
             defaultValue={experience.company_name}
-            className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label className="block text-sm text-gray-300 mb-1.5">
-            Jabatan <span className="text-red-400">*</span>
+          <label className={labelClass}>
+            Jabatan <span className="text-[#d30005]">*</span>
           </label>
           <input
             name="role"
             required
             defaultValue={experience.role}
-            className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition"
+            className={inputClass}
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label className="block text-sm text-gray-300 mb-1.5">Lokasi</label>
+          <label className={labelClass}>Lokasi</label>
           <input
             name="location"
             defaultValue={experience.location ?? ""}
-            className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition"
+            className={inputClass}
             placeholder="Opsional"
           />
         </div>
 
         <div>
-          <label className="block text-sm text-gray-300 mb-1.5">
-            Tanggal Mulai <span className="text-red-400">*</span>
+          <label className={labelClass}>
+            Tanggal Mulai <span className="text-[#d30005]">*</span>
           </label>
           <input
             name="start_date"
             type="date"
             required
             defaultValue={toDateInputValue(experience.start_date)}
-            className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500 transition"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label className="block text-sm text-gray-300 mb-1.5">Tanggal Selesai</label>
+          <label className={labelClass}>Tanggal Selesai</label>
           <input
             name="end_date"
             type="date"
             defaultValue={toDateInputValue(experience.end_date)}
-            className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500 transition"
+            className={inputClass}
           />
-          <p className="text-gray-500 text-xs mt-1">Kosongkan jika masih aktif.</p>
+          <p className="text-th-muted text-xs mt-1">Kosongkan jika masih aktif.</p>
         </div>
 
         <div className="sm:col-span-2">
-          <label className="block text-sm text-gray-300 mb-1.5">Deskripsi Tugas</label>
+          <label className={labelClass}>Deskripsi Tugas</label>
           <textarea
             name="description"
             rows={6}
             defaultValue={experience.description}
-            className="w-full px-4 py-2.5 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition resize-none"
+            className={`${inputClass} resize-none`}
             placeholder="Mendukung format Markdown."
           />
         </div>
       </div>
 
-      {state?.error && <p className="text-red-400 text-sm">{state.error}</p>}
+      {state?.error && <p className="text-[#d30005] text-sm font-medium">{state.error}</p>}
 
       <div className="flex items-center gap-3 pt-2">
         <SubmitButton label="Perbarui Pengalaman" />
         <Link
           href="/admin/experiences"
-          className="px-5 py-2 rounded-lg border border-gray-700 text-gray-300 hover:text-white text-sm transition"
+          className="px-5 py-2.5 rounded-full border border-th-border bg-th-soft text-th-ink hover:border-th-ink text-sm font-medium transition-colors"
         >
           Batal
         </Link>

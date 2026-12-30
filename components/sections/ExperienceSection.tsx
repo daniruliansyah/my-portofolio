@@ -60,14 +60,14 @@ export default function ExperienceSection({ workExperiences }: Props) {
                 style={{ marginLeft: "-4px" }}
               />
 
-              <div className="barca-card bg-th-card rounded-2xl border border-th-border p-5 hover:border-[var(--accent)] transition-all duration-300 group">
+              <div className="barca-card bg-th-card border border-th-border p-5 hover:border-th-ink transition-colors duration-200 group">
                 {/* Header row */}
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
                   <div>
-                    <h3 className="text-base font-bold text-th-ink group-hover:text-[var(--accent)] transition-colors">
+                    <h3 className="text-base font-medium text-th-ink group-hover:text-th-accent transition-colors">
                       {exp.role}
                     </h3>
-                    <p className="text-sm font-semibold" style={{ color: "var(--accent)" }}>
+                    <p className="text-sm font-medium text-th-muted">
                       {exp.company_name}
                     </p>
                   </div>
@@ -105,13 +105,14 @@ export default function ExperienceSection({ workExperiences }: Props) {
                             initialIndex: mediaIdx,
                           })
                         }
-                        className="group/thumb relative shrink-0 w-36 h-24 rounded-xl overflow-hidden bg-th-soft border border-th-border cursor-pointer"
+                        className="group/thumb relative shrink-0 w-36 h-24 overflow-hidden bg-th-soft border border-th-border cursor-pointer"
                         aria-label={media.caption ?? "Lihat gambar"}
                       >
                         <Image
                           src={media.image_url}
                           alt={media.caption ?? "Screenshot"}
                           fill
+                          unoptimized
                           className="object-cover group-hover/thumb:scale-105 transition-transform duration-300"
                           sizes="144px"
                         />

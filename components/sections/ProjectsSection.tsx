@@ -71,7 +71,7 @@ function ProjectCard({ project, index }: { project: ProjectWithDetails; index: n
         role="button"
         tabIndex={0}
         onKeyDown={(e) => e.key === "Enter" && setModalOpen(true)}
-        className="barca-card group bg-th-card rounded-2xl border border-th-border overflow-hidden hover:border-[var(--accent)] hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer"
+        className="barca-card group bg-th-card border border-th-border overflow-hidden hover:border-th-ink transition-colors duration-200 flex flex-col cursor-pointer"
       >
         {/* Thumbnail */}
         <div className="relative w-full aspect-video bg-th-soft overflow-hidden">
@@ -81,6 +81,7 @@ function ProjectCard({ project, index }: { project: ProjectWithDetails; index: n
                 src={thumbnail}
                 alt={project.title}
                 fill
+                unoptimized
                 className="object-cover group-hover:scale-[1.04] transition-transform duration-500"
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
@@ -98,10 +99,7 @@ function ProjectCard({ project, index }: { project: ProjectWithDetails; index: n
 
           {project.featured && (
             <div className="absolute top-3 left-3 pointer-events-none">
-              <span
-                className="text-[11px] font-bold text-white px-2.5 py-1 rounded-full"
-                style={{ backgroundColor: "var(--accent)" }}
-              >
+              <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-th-btn text-th-btn-ink">
                 Featured
               </span>
             </div>
@@ -109,15 +107,12 @@ function ProjectCard({ project, index }: { project: ProjectWithDetails; index: n
         </div>
 
         {/* Body */}
-        <div className="p-5 flex flex-col flex-1">
-          <span
-            className="text-[11px] font-bold uppercase tracking-widest mb-1"
-            style={{ color: "var(--accent)" }}
-          >
+        <div className="p-4 flex flex-col flex-1">
+          <span className="text-[11px] font-bold uppercase tracking-widest mb-1 text-th-muted">
             {project.category}
           </span>
 
-          <h3 className="text-sm font-bold text-th-ink mb-2 group-hover:text-[var(--accent)] transition-colors leading-snug">
+          <h3 className="text-base font-medium text-th-ink mb-2 group-hover:text-th-accent transition-colors leading-snug">
             {project.title}
           </h3>
 
@@ -131,7 +126,7 @@ function ProjectCard({ project, index }: { project: ProjectWithDetails; index: n
               {project.skills.slice(0, 4).map(({ skill }) => (
                 <span
                   key={skill.id}
-                  className="text-[11px] px-2.5 py-0.5 rounded-full bg-th-badge-bg text-th-badge border border-th-border"
+                  className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-th-soft text-th-ink border border-th-border"
                 >
                   {skill.name}
                 </span>

@@ -15,11 +15,13 @@ export default async function EditSkillPage({
 
   return (
     <div className="max-w-lg">
-      <div className="flex items-center gap-3 mb-6">
-        <Link href="/admin/skills" className="text-gray-400 hover:text-white text-sm transition">
+      <div className="flex items-center gap-3 mb-6 pb-4 border-b border-th-border">
+        <Link href="/admin/skills" className="text-th-muted hover:text-th-ink text-sm font-medium transition-colors">
           ← Kembali
         </Link>
-        <h1 className="text-2xl font-bold">Edit Skill</h1>
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-th-ink">
+          Edit Skill
+        </h1>
       </div>
       <EditSkillForm skill={skill} />
     </div>
